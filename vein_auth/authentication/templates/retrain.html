@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrain AI System</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: url("{% static 'images/4.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0; padding: 0;
+        }
+        .container { 
+            background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 100%; max-width: 500px; 
+            margin: 80px auto; text-align: center; 
+        }
+        h1 { color: #333; margin-bottom: 20px; }
+        p { color: #555; line-height: 1.6; margin-bottom: 30px; }
+        button { 
+            background-color: #2196F3; color: white; padding: 15px 30px; 
+            border: none; border-radius: 8px; cursor: pointer; font-size: 18px; 
+            font-weight: bold; width: 100%; transition: 0.3s;
+        }
+        button:hover { background-color: #1976D2; }
+        .success { color: #2e7d32; font-weight: bold; }
+        .error { color: #d32f2f; font-weight: bold; }
+        .loader { 
+            display:none; margin: 30px auto; border: 10px solid #f3f3f3; 
+            border-top: 10px solid #2196F3; border-radius: 50%; 
+            width: 70px; height: 70px; animation: spin 1s linear infinite; 
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .status-box { padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 20px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Update AI System</h1>
+        <p>This process will scan all registered vein patterns and update the AI brain. This takes about 1-3 minutes depending on the data size.</p>
+        
+        <div id="loader" class="loader"></div>
+        
+        {% if status %}
+            <div class="status-box">
+                <p class="{% if status == 'Success' %}success{% else %}error{% endif %}">
+                    {{ message }}
+                </p>
+                <br>
+                <a href="{% url 'home' %}" style="display:inline-block; margin-top:10px; color:#2196F3; text-decoration:none; font-weight:bold;">← Back to Home</a>
+            </div>
+        {% else %}
+            <form method="POST" onsubmit="document.getElementById('loader').style.display='block'; document.getElementById('btnText').innerText='Updating...'; return true;">
+                {% csrf_token %}
+                <button type="submit" id="updateBtn"><span id="btnText">Start System Update</span></button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

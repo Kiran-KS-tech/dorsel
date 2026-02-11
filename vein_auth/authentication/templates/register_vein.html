@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Vein Authentication</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: url("{% static 'images/4.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0; padding: 0; 
+        }
+        .navbar { 
+            display: flex; justify-content: space-between; align-items: center; 
+            background-color: rgba(0, 0, 0, 0.4); padding: 10px 20px; color: white; 
+            backdrop-filter: blur(2px);
+        }
+        .navbar a { color: white; text-decoration: none; padding: 10px 20px; }
+        .navbar a:hover { background: rgba(0,0,0,0.2); }
+        .container { 
+            background: #fff; padding: 40px; border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            width: 100%; max-width: 500px; margin: 60px auto; 
+        }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        p { color: #666; font-size: 15px; margin-bottom: 25px; }
+        input[type="file"] { 
+            width: 100%; padding: 15px; border: 2px dashed #4CAF50; 
+            border-radius: 8px; margin-bottom: 25px; box-sizing: border-box;
+        }
+        button { 
+            background-color: #4CAF50; color: white; padding: 12px; 
+            border: none; border-radius: 6px; width: 100%; 
+            cursor: pointer; font-size: 17px; font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #45a049; }
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 6px; font-size: 14px; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .cta-link { 
+            display: block; text-align: center; margin-top: 20px; 
+            color: #4CAF50; font-weight: bold; text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'upload_and_authenticate' %}">Authentication</a>
+        </div>
+        <div><a href="{% url 'logout' %}">Logout</a></div>
+    </div>
+
+    <div class="container">
+        <h1>Register Vein Pattern</h1>
+        
+        {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+            <a href="{% url 'retrain_model' %}" class="cta-link">🚀 Update AI System Now</a>
+        {% endif %}
+        
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <p>To register your identity, please upload <strong>at least 5 clear images</strong> of your dorsal hand vein. These will be used to train the AI system to recognize you.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="images" style="display:block; margin-bottom:10px; font-weight:bold;">Select Sample Images:</label>
+            <input type="file" name="images" id="images" multiple accept="image/*" required>
+            <button type="submit">Upload & Start Registration</button>
+        </form>
+    </div>
+</body>
+</html>
